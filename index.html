@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect - Placement Management System</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container login-container" id="loginPage">
+        <div class="left-panel">
+            <div class="logo"><i class="fas fa-graduation-cap"></i><h1>CampusConnect</h1></div>
+            <div class="status success" id="connectionStatus"><i class="fas fa-check-circle"></i> Backend Connected Successfully</div>
+            <h2 class="welcome">Welcome Back</h2>
+            <p class="subtitle">Streamlining campus recruitment.</p>
+            <div class="ai-features">
+                <h3><i class="fas fa-robot"></i> AI Integration Opportunities</h3>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> AI-generated email templates and content</li>
+                    <li><i class="fas fa-check-circle"></i> AI-assisted résumé parsing and validation</li>
+                    <li><i class="fas fa-check-circle"></i> Automated summarization of placement results and insights</li>
+                </ul>
+            </div>
+            <div class="connection-controls">
+                <button class="connection-btn success" onclick="setConnectionStatus(true)"><i class="fas fa-plug"></i> Connect Backend</button>
+                <button class="connection-btn danger" onclick="setConnectionStatus(false)"><i class="fas fa-unlink"></i> Disconnect Backend</button>
+            </div>
+        </div>
+        <div class="right-panel">
+            <div class="form-container">
+                <form id="loginForm">
+                    <h2 class="form-title">Sign In</h2>
+                    <div class="form-group">
+                        <label for="role">Role</label>
+                        <select id="role" name="role" required>
+                            <option value="" disabled selected>Select your role</option>
+                            <option value="tpo">Training & Placement Officer (TPO)</option>
+                            <option value="hod">Head of Department (HOD)</option>
+                            <option value="student">Student</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" placeholder="Enter your username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-block">Sign In</button>
+                    <p class="form-toggle-link">Don't have an account? <a href="#" id="showRegisterLink">Sign Up</a></p>
+                </form>
+                <form id="registerForm" class="hidden">
+                    <h2 class="form-title">Create Account</h2>
+                    <div class="form-group"><label for="regRole">Role</label><select id="regRole" name="role" required><option value="" disabled selected>Select your role</option><option value="tpo">TPO</option><option value="hod">HOD</option><option value="student">Student</option></select></div>
+                    <div class="form-group"><label for="regName">Full Name</label><input type="text" id="regName" placeholder="Enter your full name" required></div>
+                     <div class="form-group"><label for="regEmail">Email</label><input type="email" id="regEmail" placeholder="Enter your email" required></div>
+                    <div class="form-group"><label for="regUsername">Username</label><input type="text" id="regUsername" placeholder="Choose a username" required></div>
+                    <div class="form-group"><label for="regPassword">Password</label><input type="password" id="regPassword" placeholder="Choose a password" required></div>
+                     <div class="form-group"><label for="regConfirmPassword">Confirm Password</label><input type="password" id="regConfirmPassword" placeholder="Confirm your password" required></div>
+                    <button type="submit" class="btn btn-block">Register</button>
+                    <p class="form-toggle-link">Already have an account? <a href="#" id="showLoginLink">Sign In</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="container dashboard" id="tpoDashboard">
+        <div class="dashboard-header">
+            <div class="logo"><i class="fas fa-graduation-cap"></i><h1>CampusConnect - TPO Dashboard</h1></div>
+            <div class="user-info">
+                <div class="user-avatar"><i class="fas fa-user-tie"></i></div>
+                <div>
+                    <div id="tpoUserName">Training & Placement Officer</div>
+                    <div id="tpoUserEmail">admin@campusconnect.edu</div>
+                </div>
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+        <div class="dashboard-content">
+            <h2 class="dashboard-title"><i class="fas fa-tachometer-alt"></i> Dashboard Overview</h2>
+            <div class="dashboard-section">
+                <div class="section-header">
+                    <h3 class="section-title"><i class="fas fa-list section-icon"></i> Placement Drives</h3>
+                    <button class="btn" onclick="openModal('createDriveModal')"><i class="fas fa-plus"></i> Create New Drive</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead><tr><th>Company</th><th>Role</th><th>Date</th><th>Applicants</th><th>Status</th><th>Actions</th></tr></thead>
+                        <tbody id="tpoDrivesTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container dashboard" id="hodDashboard">
+        <div class="dashboard-header">
+            <div class="logo"><i class="fas fa-graduation-cap"></i><h1>CampusConnect - HOD Dashboard</h1></div>
+            <div class="user-info">
+                <div class="user-avatar"><i class="fas fa-user-graduate"></i></div>
+                <div>
+                    <div id="hodUserName">Head of Department</div>
+                    <div id="hodUserEmail">hod@campusconnect.edu</div>
+                </div>
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+        <div class="dashboard-content">
+            <h2 class="dashboard-title"><i class="fas fa-tachometer-alt"></i> Department Overview</h2>
+            <div class="dashboard-cards">
+                <div class="card"><div class="card-icon"><i class="fas fa-users"></i></div><div class="card-title">Total Students</div><div class="card-value" id="hodTotalStudents">0</div></div>
+                <div class="card"><div class="card-icon"><i class="fas fa-user-check"></i></div><div class="card-title">Approved Students</div><div class="card-value" id="hodApprovedStudents">0</div></div>
+                <div class="card"><div class="card-icon"><i class="fas fa-briefcase"></i></div><div class="card-title">Placed Students</div><div class="card-value" id="hodPlacedStudents">0</div></div>
+                <div class="card"><div class="card-icon"><i class="fas fa-chart-line"></i></div><div class="card-title">Placement Rate</div><div class="card-value" id="hodPlacementRate">0%</div></div>
+            </div>
+            <div class="dashboard-section">
+                <h3 class="section-title"><i class="fas fa-user-plus section-icon"></i> Student Approval Requests</h3>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead><tr><th>Name</th><th>Email</th><th>Role Requested</th><th>Actions</th></tr></thead>
+                        <tbody id="approvalTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="dashboard-section">
+                <h3 class="section-title"><i class="fas fa-file-download section-icon"></i> Generate Reports</h3>
+                <form class="form-row">
+                    <div class="form-group"><label>Report Type</label><select id="reportType"><option>Placement Summary</option><option>Student Performance</option><option>Company-wise</option></select></div>
+                    <div class="form-group"><label>Format</label><select id="reportFormat"><option>PDF</option><option>Excel</option></select></div>
+                </form>
+                <button class="btn" onclick="generateHodReport()">Generate Report</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container dashboard" id="studentDashboard">
+        <div class="dashboard-header">
+            <div class="logo"><i class="fas fa-graduation-cap"></i><h1>CampusConnect - Student Dashboard</h1></div>
+            <div class="user-info">
+                <div class="user-avatar"><i class="fas fa-user"></i></div>
+                <div>
+                    <div id="studentUserName">Student Name</div>
+                    <div id="studentUserEmail">student@email.com</div>
+                </div>
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+        <div class="dashboard-content">
+            <div class="dashboard-section">
+                <h3 class="section-title"><i class="fas fa-user-edit section-icon"></i> My Profile</h3>
+                <form id="studentProfileForm">
+                    <div class="form-row">
+                        <div class="form-group"><label>Full Name</label><input type="text" id="profileName"></div>
+                        <div class="form-group"><label>Email</label><input type="email" id="profileEmail"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>CGPA</label><input type="number" id="profileCGPA" step="0.01"></div>
+                        <div class="form-group"><label>Phone Number</label><input type="tel" id="profilePhone"></div>
+                    </div>
+                    <button type="submit" class="btn" onclick="updateStudentProfile(event)">Save Profile</button>
+                </form>
+                <hr style="margin: 25px 0;">
+                <h4 style="margin-bottom: 15px;">My Résumé</h4>
+                <div class="resume-upload">
+                    <i class="fas fa-file-pdf"></i>
+                    <h4 id="resumeFileName">No resume uploaded.</h4>
+                    <p id="resumeLastUpdated">Last updated: N/A</p>
+                    <input type="file" id="resumeUploadInput" class="file-input" accept=".pdf,.doc,.docx">
+                    <label for="resumeUploadInput" class="file-label"><i class="fas fa-upload"></i> Upload New Résumé</label>
+                </div>
+            </div>
+            <div class="dashboard-section">
+                <h3 class="section-title"><i class="fas fa-building section-icon"></i> Available Placement Drives</h3>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead><tr><th>Company</th><th>Role</th><th>Eligibility</th><th>Deadline</th><th>Actions</th></tr></thead>
+                        <tbody id="studentDrivesTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="dashboard-section">
+                <h3 class="section-title"><i class="fas fa-tasks section-icon"></i> My Application Status</h3>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead><tr><th>Company</th><th>Role</th><th>Status</th><th>Round Results</th><th>Action</th></tr></thead>
+                        <tbody id="studentApplicationsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="dashboard-section">
+                <h3 class="section-title"><i class="fas fa-bell section-icon"></i> My Notifications</h3>
+                <div id="studentNotificationsList"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="createDriveModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Create New Placement Drive</h3>
+                <button class="close-btn" onclick="closeModal('createDriveModal')">&times;</button>
+            </div>
+            <form id="createDriveForm">
+                <div class="form-group"><label>Company Name</label><input type="text" id="companyName" required></div>
+                <div class="form-group"><label>Job Role</label><input type="text" id="jobRole" required></div>
+                <div class="form-row">
+                    <div class="form-group"><label>Eligibility CGPA</label><input type="number" id="eligibilityCGPA" step="0.1" min="0" max="10"></div>
+                    <div class="form-group"><label>Application Deadline</label><input type="date" id="applicationDeadline" required></div>
+                </div>
+                <div class="form-group"><label>Job Description</label><textarea id="jobDescription" rows="4"></textarea></div>
+                <div class="form-group"><label>Required Skills</label><input type="text" id="requiredSkills" placeholder="e.g. Java, Python"></div>
+                <button type="submit" class="btn btn-block">Create Drive</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="manageDriveModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3 class="modal-title" id="manageDriveTitle">Manage Drive</h3>
+                <button class="close-btn" onclick="closeModal('manageDriveModal')">&times;</button>
+            </div>
+            <h4 class="section-title"><i class="fas fa-users section-icon"></i> Applicants</h4>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead><tr><th>Student Name</th><th>Status</th><th>Actions</th></tr></thead>
+                    <tbody id="applicantsTableBody"></tbody>
+                </table>
+            </div>
+            <div class="dashboard-section">
+                <h4 class="section-title"><i class="fas fa-cogs section-icon"></i> Admin Actions</h4>
+                <div class="action-buttons-container">
+                    <button class="btn btn-success" onclick="sendBulkNotification()"><i class="fas fa-envelope"></i> Send Email to All</button>
+                    <button class="btn btn-warning" onclick="uploadOfferLetters()"><i class="fas fa-file-upload"></i> Upload Offer Letters</button>
+                </div>
+            </div>  
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
